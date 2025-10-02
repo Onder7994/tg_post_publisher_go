@@ -1,0 +1,13 @@
+version: "3.9"
+services:
+  tg-publisher:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: tg-publisher:latest
+    container_name: tg-publisher
+    restart: always
+    environment:
+      - BOT_CONFIG=bot_config.ini
+    volumes:
+      - ./data:/data
